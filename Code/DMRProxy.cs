@@ -30,7 +30,7 @@
            
             Bildata bildata = new Bildata();
 
-            var startPage = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/dk/skat/dmr/front/portlets/koeretoejdetaljer/visKoeretoej/VisKoeretoejController.jpf");
+            var startPage = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/koeretoejdetaljer/visKoeretoej?_eventId=search&execution=e1s1");
 
             if (startPage.IsSuccessStatusCode)
             {
@@ -92,10 +92,10 @@
                     }
                     else
                     {
-                        motorInfo2 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/dk/skat/dmr/front/portlets/koeretoejdetaljer/nested/visKoeretoej/selectTab.do?dmr_tabset_tab=1");
-                        motorInfo3 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/dk/skat/dmr/front/portlets/koeretoejdetaljer/nested/visKoeretoej/selectTab.do?dmr_tabset_tab=2");
-                        motorInfo4 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/dk/skat/dmr/front/portlets/koeretoejdetaljer/nested/visKoeretoej/selectTab.do?dmr_tabset_tab=3");
-                        motorInfo5 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/dk/skat/dmr/front/portlets/koeretoejdetaljer/nested/visKoeretoej/selectTab.do?dmr_tabset_tab=4");
+                        motorInfo2 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/koeretoejdetaljer/visKoeretoej?_eventId=search&execution=e1s1");
+                        motorInfo3 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/koeretoejdetaljer/visKoeretoej?_eventId=customPage&execution=e1s2&_pageIndex=1");
+                        motorInfo4 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/koeretoejdetaljer/visKoeretoej?_eventId=customPage&execution=e1s2&_pageIndex=2");
+                        motorInfo5 = await client.GetAsync("https://motorregister.skat.dk/dmr-kerne/koeretoejdetaljer/visKoeretoej?_eventId=customPage&execution=e1s2&_pageIndex=3");
                     }
 
                     ParseKøretøjData(bildata, motorResult);
